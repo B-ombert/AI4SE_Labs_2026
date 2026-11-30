@@ -1,0 +1,1 @@
+I used GitHub Copilot in Agent mode. I asked it to inspect the Week_08_Dissecting/Assignments directory, analyze its assignments, technologies and conventions, and generate an AGENTS.md file containing relevant instructions for future AI-assisted work. I reviewed the generated file afterwards.

@@ -1,0 +1,13 @@
+
+{
+  "mcpServers": {
+    "simple-calculator": {
+      "type": "stdio",
+      "command": "/home/nouko/AI4SE_Labs_2026/.venv/bin/python",
+      "args": [
+        "/home/nouko/AI4SE_Labs_2026/Week_08_Dissecting/Assignments/Task_7/server.py"
+      ],
+      "tools": ["*"]
+    }
+  }
+}

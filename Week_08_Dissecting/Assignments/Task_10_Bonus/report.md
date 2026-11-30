@@ -1,0 +1,1 @@
+I mostly use web based LLM interfaces like chatgpt, gemini and claude and usually use different model to verify results.
