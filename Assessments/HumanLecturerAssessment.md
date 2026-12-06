@@ -45,3 +45,19 @@
 | OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
 | OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
 | OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
+
+# Week 05 Designing
+- Awarded: 3b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: rather simple, but I find the idea of pattern "LLM says weaknesses of one approach" -> "I request how does the other approach fix them" interesting; but it could have been taken further by forming full circle or even full matrix (try each possible "weakness of A" - "ask how B fixes it" couple); or you could have asked extra questions about each approach; I also recommend creating MD files rather than txt -> LLMs understand them well, humans can use "Open Preview" feature of VSC to read more easily
+
+## Task 2
+- Awarded: 1b
+- Commentary: content of ADR is allright, and nice that least you re-iterated once; but document as ADR should really be something structured explicitly (rather than by implicit txt headings)
+
+## Task 3
+- Awarded: 2b
+- Commentary: your report proves what the skill is supposed to help with - faster, relatively reproducible interactions and outputs, enabling to you to explain tasks more plainly; skill's MD could have been structured explicitly too; the ADR template can also be placed in a separate folder along with the skill; careful about 'few-shot' in the prompt - by stating architecture examples, you may bias the skill to use those example architectures more than it normally would; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on

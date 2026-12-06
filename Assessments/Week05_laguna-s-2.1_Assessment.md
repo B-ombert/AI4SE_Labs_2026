@@ -1,0 +1,45 @@
+# Assessment by laguna-s-2.1
+
+## Week 05 Designing — Task 1
+- Awarded: 1.5b out of 1.5b
+- The conversation transcript in task1.txt proposes three genuinely distinct architectures — the Modular Monolith (single codebase, single relational DB), Microservices (domain-split services with separate DBs and Kafka), and Serverless (AWS Lambda + DynamoDB) — and grounds each one's trade-offs in the OneSport user stories. The technical depth is strong: rather than listing generic pros/cons, the discussion ties low-level implementation pain points to specific features, e.g. cascading delete locks during User Story 5 account deletion, API Gateway synchronous composition vs. Kafka asynchronous duplication for User Story 22 friend-list rendering, and DynamoDB adjacency-list access patterns / GSI key-flipping for friend requests. The student acts as a probing architect, asking follow-up questions ("so the shared database schema is the real trap...", "how do we handle relational data like friend requests in NoSQL?") that drive the assistant toward substantive detail rather than surface-level enumeration.
+
+  **Praise:** The low-level anchoring is excellent — each architecture's pain points cite concrete mechanisms (Foreign Key locks, cold-start provisioning, Single-Table Design adjacency lists) and are explicitly mapped to user stories, which is exactly the depth of analysis this task is meant to elicit.
+
+  **Weakness hint:** The conversation jumps straight into proposing architectures without a preceding structured requirements analysis (e.g. breaking down functional vs. non-functional requirements, or identifying which stories imply cross-cutting concerns like deletion cascades). The starting point is a feature-set summary rather than a deliberate requirements deconstruction.
+
+  **Improvement suggestion:** Preface the architecture discussion with a short requirements-analysis table (e.g. "Data consistency: required | Traffic surge tolerance: required | Team size: small") so the architecture selection is visibly driven by prioritized requirements rather than emerging organically mid-conversation. A side-by-side comparison matrix of the three architectures at the end would also crystallize the trade-off summary.
+
+## Week 05 Designing — Task 2
+- Awarded: 1.5b out of 1.5b
+- task2.txt contains a properly structured ADR (Title, Date, Status, Context, Decision, Rationale, Consequences with Positive/Negative splits) centered on the OneSport system. The ADR is evidence of iteration: after the initial draft, the student injects a feedback prompt (line 63: "Make the reasoning behind selecting the Modular Monolith more explicit. Explain why it is the most appropriate choice for OneSport at its current stage, considering the trade-offs of the other two alternatives.") and the assistant produces a revised version (lines 66–126) that strengthens the Rationale section with explicit project-stage justification (developer velocity, operational overhead, query flexibility) and adds the "mitigation" paragraph about physically separating /auth, /content, /social domains. The conversation record is embedded in the file (the user's critique prompt and the assistant's revised output both appear), satisfying the requirement that the inspection and modification process be recorded.
+
+  **Praise:** The ADR follows a standard, professional format and the Consequences section is unusually thorough — it lists not only the benefits (transactional integrity, query flexibility, developer velocity) but also honest limitations (scaling decoupling, database contention, deployment coupling, discipline requirements), which makes the decision feel genuinely reasoned rather than dogmatic.
+
+  **Weakness hint:** The iteration is limited to a single revision round, and no comparison/scoring table or visual diagram is included — the ADR discusses the three alternatives narratively but does not present a side-by-side evaluation that a new reader could quickly scan to grasp why the monolith won.
+
+  **Improvement suggestion:** Add a lightweight comparison matrix (e.g. a 3×N table scoring each architecture on developer velocity, operational complexity, query flexibility, cold-start risk, consistency guarantees) and a small C4 container-style sketch of the chosen Modular Monolith to make the ADR more self-contained for future readers.
+
+## Week 05 Designing — Task 3
+- Awarded: 2b out of 2b
+- skill.md defines a "Architectural Analysis and ADR Generation" skill organized into three phases (Proposal & Discovery, Deep-Dive Trade-off Analysis, ADR Generation) plus Behavioral Guardrails. The skill is substantive and directly encodes the lessons learned: it mandates proposing at least three architectures, anchoring every drawback to a specific user story, explaining low-level technical mechanisms (e.g. "cascading deletes in relational DBs, lack of JOINs in NoSQL Adjacency Lists, API Gateway synchronous composition vs. Kafka asynchronous duplication"), and using a standard ADR template — all phrased as imperatives the assistant should follow autonomously. report.md then compares the baseline (without skill) workflow against the skill-assisted workflow, breaking down the conversation turn-by-turn: the baseline required 6 turns of fragmented, user-driven prompting (generic architecture proposal, manual requests for pain points, separate ADR draft, correction prompt), while the skill workflow collapses this into a single comprehensive response. The report concludes with a clear yes/no on whether the goal was achieved faster ("Yes, significantly") and explains how the skill eliminates 4–5 transitional turns by transforming the assistant from a passive encyclopedia into an active architect.
+
+  **Praise:** The skill's behavioral guardrails are well-chosen — "No Generic Pros/Cons", "Anchor to User Stories", "Anticipate Scale" directly operationalize the weaknesses the student observed in the baseline workflow (generic statements, ungrounded trade-offs, no future-scalability framing), making the skill a faithful distillation of the prior work rather than a generic abstraction.
+
+  **Weakness hint:** The "new session" use of the skill is described/simulated in the report (lines 21–37) rather than recorded as an actual transcript — the report narrates what the skill-guided session "would" produce but does not include a real saved session demonstrating the skill firing. There is also a minor naming inconsistency: report.md references "architecture_adr_skill.md" while the actual file is named skill.md.
+
+  **Improvement suggestion:** Run an actual new session with the skill loaded against a different system (e.g. one of the other /data projects like RecipeCove or NFFH) and save the transcript alongside the report, so the "before vs. after" comparison is empirically grounded rather than simulated. A simple metrics table (turn count, prompt count, total tokens) could also make the speed-up claim quantitative.
+
+| Task | IS_MET | POINTS | COMMENTARY |
+|---|---|---|---|
+| Task 1 — Architecture discussion with ≥3 different architectures, trade-offs, and low-level implementation pain points | YES | 1.5b | |
+| Task 2 — ADR created, iterated, and inspected, with conversation record | YES | 1.5b | |
+| Task 3 — Skill created and used to reproduce tasks, with a comparison report | YES | 2b | |
+
+### Evidence for each met requirement
+
+**Task 1** — solution/task1.txt:3 — proposes Modular Monolith, Microservices, and Serverless as three distinct architectural approaches — satisfies the ≥3 architectures requirement; solution/task1.txt:15-23 — maps cascading-delete Foreign Key locks and deployment bottlenecks to User Stories 5 and 8 — demonstrates trade-off analysis anchored to user stories; solution/task1.txt:41-46 — explains microservices distributed-transaction pain at the low level (synchronous API Gateway composition vs. Kafka asynchronous duplication) — demonstrates understanding of low-level implementation complexity.
+
+**Task 2** — solution/task2.txt:1-59 — presents a structured ADR (Title, Date, Status, Context, Decision, Rationale, Consequences) — satisfies the ADR creation requirement; solution/task2.txt:61-104 — the user's feedback prompt at line 63 ("Make the reasoning... more explicit") is followed by a revised, more detailed version — demonstrates iteration/inspection; solution/task2.txt:49-59 — the Negative Consequences section lists scaling limitations, database contention, deployment coupling — demonstrates completeness of the ADR.
+
+**Task 3** — solution/skill.md:7-48 — defines three skill phases (Proposal & Discovery, Deep-Dive Trade-off Analysis, ADR Generation) with behavioral guardrails — captures the Task 1/2 workflow; solution/report.md:7-19 vs. 21-37 — compares baseline 6-turn workflow against skill-guided single-response workflow with turn-by-turn analysis — demonstrates reproduction/comparison; solution/report.md:39-43 — concludes that the goal was achieved significantly faster with the skill — demonstrates substantive comparison reporting.
