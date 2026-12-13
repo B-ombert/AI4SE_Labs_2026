@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 2b
 - Commentary: your report proves what the skill is supposed to help with - faster, relatively reproducible interactions and outputs, enabling to you to explain tasks more plainly; skill's MD could have been structured explicitly too; the ADR template can also be placed in a separate folder along with the skill; careful about 'few-shot' in the prompt - by stating architecture examples, you may bias the skill to use those example architectures more than it normally would; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 4b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI git commands are the best option here
+
+## Task 2
+- Awarded: 1b
+- Commentary: AST-based parsing with fallback to simpler chunking enforced by chunk overlap is exactly the kind of thing we wanted to see here 
+
+## Task 3
+- Awarded: 1.5b
+- Commentary: lightweight embedding model is an adequate choice here - heavyweight code-oriented embedder would clutter your device beyond what this assignments deservers; it would however be better to see vector database in use, to earn the experience
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: cosine is the default for vector similarity, but works the best in most scenarios
+
+## Task 5
+- Awarded: 0.5b
+- Commentary: the code does its job; pity that there is no report
+
+## Bonus 1
+- Awarded: 0b
+- Commentary: nothing submitted
