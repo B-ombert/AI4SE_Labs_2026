@@ -1,0 +1,7 @@
+# Instructions for `dragon-rider-store-ember-forge/src/main`
+
+`src/main` tree for module `dragon-rider-store-ember-forge`. Keep source, resource, and test roles separated according to Maven conventions.
+
+
+## Local contents
+- subdirectories: `java`

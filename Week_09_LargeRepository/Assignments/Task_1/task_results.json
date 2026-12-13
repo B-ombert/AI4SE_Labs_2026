@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "tasks": {
+    "task_1": {
+      "measurement_mode": "one isolated assistant chat per question",
+      "questions": [
+        {
+          "id": 1,
+          "answer_source": "repository-grounded answer from the prior combined run",
+          "answer": "HeraldServlet loads the RuneProvider class with Class.forName(...) and constructs it with Class.newInstance(). That instance is not obtained from Spring, so Spring does not inject its @Autowired DragonRider field; defining a DragonRider bean alone does not make the provider Spring-managed. Have the provider return the DragonRider explicitly, or bridge to the initialized Spring WebApplicationContext and retrieve the DragonRider bean there. The servlet stores the returned instance in the ServletContext.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java"
+          ],
+          "metrics": {
+            "model": "mai-code-2-flash",
+            "api_requests": 1,
+            "input_tokens": 16399,
+            "output_tokens": 175,
+            "inference_time_ms": 3982,
+            "finish_reasons": [
+              "tool_calls"
+            ],
+            "final_answer_tokens": null,
+            "final_answer_inference_time_ms": null,
+            "measurement_status": "isolated_call_recorded_but_no_final_response"
+          }
+        },
+        {
+          "id": 2,
+          "answer_source": "repository-grounded answer from the prior combined run",
+          "answer": "TreasuryLedger stores a feature's enabled state under its feature ID. If every application shares the same store and uses TestFeature, they all update the same record. Give each application a distinct ID, such as App1.TestFeature and App2.TestFeature, and have each app check its own ID; alternatively, use isolated stores or schemas per application. A group alone is not sufficient because enabling or disabling a group updates every feature in it.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java"
+          ],
+          "metrics": {
+            "model": "mai-code-2-flash",
+            "api_requests": 1,
+            "input_tokens": 16396,
+            "output_tokens": 121,
+            "inference_time_ms": 2951,
+            "finish_reasons": [
+              "tool_calls"
+            ],
+            "final_answer_tokens": null,
+            "final_answer_inference_time_ms": null,
+            "measurement_status": "isolated_call_recorded_but_no_final_response"
+          }
+        },
+        {
+          "id": 3,
+          "answer_source": "repository-grounded answer from the prior combined run",
+          "answer": "The embedded console serves its stylesheet from the servlet URL with rsc=css. ConsoleRenderer loads the classpath resource dragonrider-embedded.css and returns it as CSS; the console template links to that endpoint. You can inspect the response in a browser. There is no parameter for injecting extra rules, so add a custom stylesheet after the embedded one through a customized console template, or modify/repackage the embedded CSS resource.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleConstants.java",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/dragon-rider-template.html",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/dragon-rider-embedded.css"
+          ],
+          "metrics": {
+            "model": "mai-code-2-flash",
+            "api_requests": 2,
+            "input_tokens": 34278,
+            "output_tokens": 272,
+            "inference_time_ms": 11490,
+            "finish_reasons": [
+              "tool_calls",
+              "tool_calls"
+            ],
+            "final_answer_tokens": null,
+            "final_answer_inference_time_ms": null,
+            "measurement_status": "isolated_calls_recorded_but_no_final_response"
+          }
+        },
+        {
+          "id": 4,
+          "answer_source": "repository-grounded answer from the prior combined run",
+          "answer": "autoCreate(true) controls automatic creation of missing feature records; it does not create database tables. DragonRider.createSchema() calls createSchema() on the configured feature, property, and event stores. Call it during initialization before the stores are used, and ensure the MySQL user has DDL privileges. The generic JdbcQueryBuilder DDL is documented as not suitable for every database, so if createSchema() itself throws BadSqlGrammarException, inspect the nested exception and SQL, then use MySQL-compatible DDL. The injected driverClass value is unused in the shown bean; the configured MysqlDataSource is the datasource passed to the stores.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "api_requests": 1,
+            "input_tokens": 16166,
+            "output_tokens": 153,
+            "inference_time_ms": 4408,
+            "finish_reasons": [
+              "tool_calls"
+            ],
+            "final_answer_tokens": null,
+            "final_answer_inference_time_ms": null,
+            "measurement_status": "isolated_call_recorded_but_no_final_response"
+          }
+        }
+      ],
+      "metrics_note": "Metrics are exact local Copilot usage telemetry aggregated over model requests in each isolated question chat. All recorded requests ended with finish_reason tool_calls, so they measure model input/output and inference for tool-planning calls, not the final answer generation. Final-answer-only token counts and latency are unavailable."
+    }
+  }
+}

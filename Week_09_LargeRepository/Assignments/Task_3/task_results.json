@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "tasks": {
+    "task_2": {
+      "measurement_mode": "one separate assistant run per question",
+      "questions": [
+        {
+          "id": 1,
+          "answer": "HeraldServlet reflectively instantiates the configured RuneProvider class, so Spring does not create DragonRoost and does not inject its @Autowired DragonRider field. Obtain the provider as a bean from Spring's WebApplicationContext (or explicitly inject the DragonRider instance into it) rather than constructing the provider reflectively. The DragonRider instance must be the configured Spring bean.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "api_requests": 1,
+            "run_totals": {
+              "input_tokens": 16187,
+              "output_tokens": 368,
+              "total_tokens": 16555,
+              "summed_inference_time_ms": 4190
+            },
+            "run_status": "incomplete",
+            "answer_completion": null,
+            "session_id": "bffe0ac4-ab69-4421-8676-d70cd0ee679d"
+          }
+        },
+        {
+          "id": 2,
+          "answer": "TreasuryLedger stores a single ENABLE value per feature UID in the shared features table. Enabling TestFeature globally therefore cannot independently switch it on for App1 and off for App2. Keep the shared feature definition and implement per-application evaluation in a custom ToggleDoctrine that reads application/environment-specific state (for example, keyed by environment, applicationId, and feature UID), with missing entries treated as off. Pass applicationId and environment in ToggleContext when checking the feature. Separate feature UIDs are an alternative if separate definitions per application are acceptable.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleContext.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleDoctrine.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "api_requests": 1,
+            "run_totals": {
+              "input_tokens": 16194,
+              "output_tokens": 476,
+              "total_tokens": 16670,
+              "summed_inference_time_ms": 4233
+            },
+            "run_status": "incomplete",
+            "answer_completion": null,
+            "session_id": "6e3fbbca-8d53-4867-ab7b-6ee78a4d03a5"
+          }
+        },
+        {
+          "id": 3,
+          "answer": "The console's bundled CSS is served from the dependency resources; there is no working runtime hook to inject custom CSS. Add overrides in the host application's page after the console stylesheet, customize the console template to link an additional stylesheet, or override/repackage the bundled stylesheet on the application classpath. The newer Thymeleaf path accepts a customCSS servlet parameter but does not consume or link it; the actual stylesheet links are fixed in the view header. IntelliJ cannot inject styles into the running application.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-web/src/main/resources/views/view-header.html",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/bean/WebConstants.java",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "api_requests": 1,
+            "run_totals": {
+              "input_tokens": 16193,
+              "output_tokens": 573,
+              "total_tokens": 16766,
+              "summed_inference_time_ms": 5047
+            },
+            "run_status": "incomplete",
+            "answer_completion": null,
+            "session_id": "6576c179-6873-42c1-8d1f-524b3a3d00ee"
+          }
+        },
+        {
+          "id": 4,
+          "answer": "The shown bean configuration wires the stores and calls autoCreate(true), but it does not call DragonRider.createSchema(). autoCreate controls creation of missing feature records; it does not create database tables. Call createSchema() after configuring the stores if table creation is intended. The Willow Ledger stores generate DDL through JdbcQueryBuilder; their table-existence checks differ in whether they include the configured schema, which may matter depending on the active database/schema. The specific BadSqlGrammarException cause cannot be established without the nested SQLException and failed SQL. Capture the full root-cause message, SQL, SQLState/vendor code, database type/version, and generated DDL if table creation failed.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "api_requests": 1,
+            "run_totals": {
+              "input_tokens": 16190,
+              "output_tokens": 641,
+              "total_tokens": 16831,
+              "summed_inference_time_ms": 5164
+            },
+            "run_status": "incomplete",
+            "answer_completion": null,
+            "session_id": "e87bb864-d7a9-4972-a1d6-d94eebc0912c"
+          }
+        }
+      ],
+      "metrics_note": "Per-question usage is from local assistant_usage_events for four separate assistant sessions. Each session produced one tool-call response (finish_reason=tool_calls), then stopped before a final answer response; run_totals therefore report the measured partial request only and answer_completion is null. The answer text and source lists summarize the previously verified Task 1 responses; this Task 2 run did not independently finish those answers."
+    }
+  }
+}

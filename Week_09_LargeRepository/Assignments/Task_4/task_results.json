@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "tasks": {
+    "task_4": {
+      "measurement_mode": "One separate coding-assistant session per question. Totals aggregate the command-search attempt and completed answer session.",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Why is the @Autowired DragonRider field null in a RuneProvider used by HeraldServlet?",
+          "answer": "HeraldServlet loads the configured RuneProvider class with Class.forName() and constructs it with newInstance(). That instance is not created by Spring, so Spring does not process its @Autowired DragonRider field. Have the servlet obtain the provider as a Spring-managed bean, or explicitly supply the Spring-managed DragonRider instance to the provider.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "api_requests": 7,
+            "run_totals": {
+              "input_tokens": 119229,
+              "output_tokens": 1737,
+              "total_tokens": 120966,
+              "summed_inference_time_ms": 22827
+            },
+            "runs": {
+              "command_search": {
+                "session_id": "7ddbd5a1-fe5f-4bcf-b06e-41512a707d01",
+                "api_requests": 6,
+                "input_tokens": 102961,
+                "output_tokens": 1068,
+                "total_tokens": 104029,
+                "summed_inference_time_ms": 16636,
+                "finish_reason": "tool_calls"
+              },
+              "final_answer": {
+                "session_id": "c988b53c-2880-4ad6-87bf-e70267e0fd6b",
+                "api_requests": 1,
+                "input_tokens": 16268,
+                "output_tokens": 669,
+                "total_tokens": 16937,
+                "summed_inference_time_ms": 6191,
+                "finish_reason": "stop"
+              }
+            },
+            "answer_completion": "complete"
+          }
+        },
+        {
+          "id": 2,
+          "question": "How can TestFeature be ON for App1 and OFF for App2 in the same DEV environment when using TreasuryLedger?",
+          "answer": "TreasuryLedger stores ENABLE by feature UID, so the built-in store does not support different states for one shared UID per application. For one logical feature, implement a custom ToggleDoctrine that reads applicationId and environment from ToggleContext and evaluates state from application-scoped data (for example, keyed by environment, applicationId, and feature UID). Alternatively, use distinct feature UIDs for each application if separate feature identities are acceptable.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleContext.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleDoctrine.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "api_requests": 5,
+            "run_totals": {
+              "input_tokens": 84089,
+              "output_tokens": 2194,
+              "total_tokens": 86283,
+              "summed_inference_time_ms": 22682
+            },
+            "runs": {
+              "command_search": {
+                "session_id": "9617787a-60e6-4659-b20c-b8c8cbe8cbfc",
+                "api_requests": 4,
+                "input_tokens": 67826,
+                "output_tokens": 1391,
+                "total_tokens": 69217,
+                "summed_inference_time_ms": 14641,
+                "finish_reason": "tool_calls"
+              },
+              "final_answer": {
+                "session_id": "b1fe5119-1454-428d-9090-bbc61e607405",
+                "api_requests": 1,
+                "input_tokens": 16263,
+                "output_tokens": 803,
+                "total_tokens": 17066,
+                "summed_inference_time_ms": 8041,
+                "finish_reason": "stop"
+              }
+            },
+            "answer_completion": "complete"
+          }
+        },
+        {
+          "id": 3,
+          "question": "How can the table stylesheet from the DragonRider Maven dependency be changed?",
+          "answer": "The console views link fixed stylesheets, and the customCSS servlet parameter is only stored as a servlet-context attribute; the templates do not link to it. Add a custom stylesheet link after the console CSS in the host application's page/template, or customize and repackage/override the dependency's template or stylesheet resource. Editing CSS in IntelliJ alone will not affect the running application; rebuild and redeploy the application.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/bean/WebConstants.java",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/views/view-header.html",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/dragon-rider-template.html",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "api_requests": 2,
+            "run_totals": {
+              "input_tokens": 32485,
+              "output_tokens": 926,
+              "total_tokens": 33411,
+              "summed_inference_time_ms": 9189
+            },
+            "runs": {
+              "command_search": {
+                "session_id": "2211fe72-6cbd-43bf-89cb-c7a3f09bec07",
+                "api_requests": 1,
+                "input_tokens": 16230,
+                "output_tokens": 315,
+                "total_tokens": 16545,
+                "summed_inference_time_ms": 3278,
+                "finish_reason": "tool_calls"
+              },
+              "final_answer": {
+                "session_id": "7cd55465-86a5-4207-9bc9-5251de341279",
+                "api_requests": 1,
+                "input_tokens": 16255,
+                "output_tokens": 611,
+                "total_tokens": 16866,
+                "summed_inference_time_ms": 5911,
+                "finish_reason": "stop"
+              }
+            },
+            "answer_completion": "complete"
+          }
+        },
+        {
+          "id": 4,
+          "question": "Why were database tables not created despite autoCreate(true), and how should BadSqlGrammarException be diagnosed?",
+          "answer": "autoCreate(true) enables automatic creation of missing feature records; it does not create database tables. After wiring the stores, call DragonRider.createSchema(), which delegates schema creation to the configured stores. If BadSqlGrammarException persists, inspect its nested SQLException, failed SQL/DDL, database type and version, and schema configuration; the exception type alone does not identify the specific SQL error.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "api_requests": 3,
+            "run_totals": {
+              "input_tokens": 49041,
+              "output_tokens": 823,
+              "total_tokens": 49864,
+              "summed_inference_time_ms": 9101
+            },
+            "runs": {
+              "command_search": {
+                "session_id": "fcecbdd8-8d2b-4ae6-90ad-7a5b8de9945d",
+                "api_requests": 2,
+                "input_tokens": 32760,
+                "output_tokens": 436,
+                "total_tokens": 33196,
+                "summed_inference_time_ms": 4888,
+                "finish_reason": "tool_calls"
+              },
+              "final_answer": {
+                "session_id": "61416b4f-6a4a-4f23-a56f-cf35f73ee550",
+                "api_requests": 1,
+                "input_tokens": 16281,
+                "output_tokens": 387,
+                "total_tokens": 16668,
+                "summed_inference_time_ms": 4213,
+                "finish_reason": "stop"
+              }
+            },
+            "answer_completion": "complete"
+          }
+        }
+      ],
+      "metrics_note": "Token and duration values are summed from local assistant_usage_events for the two per-question coding-assistant sessions: the initial grep-oriented research attempt and the completed final-answer session. command_search finish_reason=tool_calls indicates those initial sessions ended while requesting tool execution; the repository searches were then run with rg and their findings supplied to separate final-answer sessions. final_answer finish_reason=stop. Inference time is the sum of provider-reported duration_ms; it is not wall-clock elapsed time. The cross-question orchestration session and direct shell-search command runtime are excluded."
+    }
+  }
+}

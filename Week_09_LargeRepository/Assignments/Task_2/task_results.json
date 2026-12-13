@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "tasks": {
+    "task_1": {
+      "measurement_mode": "one separate assistant run per question",
+      "questions": [
+        {
+          "id": 1,
+          "answer": "Root cause: HeraldServlet creates the provider reflectively using c.newInstance() (HeraldServlet.java:118-120). This bypasses Spring, so @Component and @Autowired never process DragonRoost; dragonrider therefore remains null.\n\nFix: obtain the provider from Spring's application context instead:\n\n```java\nWebApplicationContext context =\n    WebApplicationContextUtils.getRequiredWebApplicationContext(\n        servletConfig.getServletContext());\n\nRuneProvider provider = context.getBean(RuneProvider.class);\n```\n\nAlternatively, replace @Autowired with an explicitly supplied DragonRider instance. The provider must receive the exact configured DragonRider bean, not merely define an unrelated bean. RuneProvider.getDragonRider() is the contract; constructing DragonRider with its default constructor does not make Spring process @Autowired.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java"
+          ],
+          "metrics": {
+            "model": "mai-code-2-flash",
+            "api_requests": 8,
+            "run_totals": {
+              "input_tokens": 166865,
+              "output_tokens": 2678,
+              "summed_inference_time_ms": 90485
+            },
+            "answer_completion": {
+              "input_tokens": 28141,
+              "output_tokens": 883,
+              "inference_time_ms": 12722,
+              "finish_reason": "stop"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "answer": "TreasuryLedger stores one row per feature UID in the shared features table. Its primary key is FEAT_UID, and enable/disable update ENABLE by that UID alone. So enable(\"TestFeature\") cannot turn the flag on for App1 and off for App2 in the same shared store.\n\nUse a custom ToggleDoctrine for per-application evaluation:\n\n```java\nToggleContext ctx = new ToggleContext();\nctx.putString(\"applicationId\", \"App1\");\nctx.putString(\"environment\", \"DEV\");\n\nboolean enabled = dragonRider.check(\"TestFeature\", ctx);\n```\n\nKeep the stored TestFeature globally enabled as a master switch. Have the strategy read app-specific state using featureName, applicationId, and environment—ideally from a separate table keyed by (environment, applicationId, featureUid). Treat missing rows as off. This preserves one shared feature definition while letting each app have its own persisted value. Alternatively, use distinct feature UIDs such as App1.TestFeature and App2.TestFeature if separate definitions are acceptable.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleContext.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleDoctrine.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "api_requests": 11,
+            "run_totals": {
+              "input_tokens": 307806,
+              "output_tokens": 4662,
+              "summed_inference_time_ms": 49192
+            },
+            "answer_completion": {
+              "input_tokens": 42477,
+              "output_tokens": 1241,
+              "inference_time_ms": 9707,
+              "finish_reason": "stop"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "answer": "The embedded console loads dragon-rider-embedded.css from the dependency classpath and exposes it through ?rsc=css. There is no working runtime CSS-injection hook. Options are to add rules from your application page after the console stylesheet, customize the console template to add a second stylesheet link, or override/repackage dragon-rider-embedded.css in the dependency JAR/classpath.\n\nThe newer Thymeleaf implementation declares a customCSS servlet parameter and stores it in ServletContext, but never consumes or links it. Its actual stylesheet links are fixed in views/view-header.html. IntelliJ cannot access or inject CSS directly; this is a dependency/runtime configuration issue.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-web/src/main/resources/views/view-header.html",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/bean/WebConstants.java",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java",
+            "data/dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css"
+          ],
+          "metrics": {
+            "model": "mai-code-2-flash",
+            "api_requests": 6,
+            "run_totals": {
+              "input_tokens": 144248,
+              "output_tokens": 1961,
+              "summed_inference_time_ms": 73681
+            },
+            "answer_completion": {
+              "input_tokens": 34576,
+              "output_tokens": 666,
+              "inference_time_ms": 19002,
+              "finish_reason": "stop"
+            }
+          }
+        },
+        {
+          "id": 4,
+          "answer": "Confirmed: The shown bean configuration wires the stores and calls autoCreate(true), but does not call dragonrider.createSchema(). In the code, autoCreate(true) only enables creation of missing feature records; it does not create database tables. createSchema() is a separate method that delegates to the configured stores. Call it after wiring the stores and before returning the bean if you want DragonRider to attempt table creation.\n\nThe Willow Ledger stores generate their DDL through JdbcQueryBuilder and execute it with JdbcTemplate. Their table-existence checks are not fully consistent: TreasuryLedger supplies the configured schema to its check, while CustodyLedger and AuditLedger check without one. This is a confirmed code difference, but whether it explains this particular failure depends on the active database/schema and JDBC behavior.\n\nNot confirmed: The question doesn’t include the nested SQLException or the SQL that failed, so the specific cause of BadSqlGrammarException can’t be identified. Capture the exception’s SQL, full root-cause message, SQLState/vendor code, database type/version, and—if the failing statement is table creation—the generated DDL. For MySQL, also provide SELECT DATABASE(), the matching rows from INFORMATION_SCHEMA.TABLES, and SHOW CREATE TABLE for existing DragonRider tables.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java"
+          ],
+          "metrics": {
+            "model": "gpt-6-luna",
+            "api_requests": 4,
+            "run_totals": {
+              "input_tokens": 202661,
+              "output_tokens": 4104,
+              "summed_inference_time_ms": 34188
+            },
+            "answer_completion": {
+              "input_tokens": 54340,
+              "output_tokens": 2324,
+              "inference_time_ms": 16688,
+              "finish_reason": "stop"
+            },
+            "run_scope": "correction calls for the fourth question after the first isolated attempt read the wrong CSV row"
+          }
+        }
+      ],
+      "metrics_note": "Telemetry comes from local assistant_usage_events for four separate read-only answer agents. run_totals sum all model requests within that question run, including repeated context and tool-planning calls. answer_completion reports the final stop response that produced the answer. Q4 run_totals cover only its corrected response segment."
+    }
+  }
+}

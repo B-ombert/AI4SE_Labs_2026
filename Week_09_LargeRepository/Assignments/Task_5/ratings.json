@@ -1,0 +1,90 @@
+{
+  "basic": [
+    {
+      "question": 1,
+      "score": 8.5,
+      "rationale": "Correctly identifies that Class.forName() and Class.newInstance() bypass Spring and gives both valid fixes (explicit return or WebApplicationContext lookup), though it lacks a concrete code snippet."
+    },
+    {
+      "question": 2,
+      "score": 7.5,
+      "rationale": "Accurately explains that TreasuryLedger stores state by feature ID and groups cannot isolate applications, but only suggests separate IDs (App1.TestFeature) or isolated stores while missing the idiomatic ToggleDoctrine and ToggleContext approach."
+    },
+    {
+      "question": 3,
+      "score": 8.0,
+      "rationale": "Correctly describes the ?rsc=css endpoint serving dragonrider-embedded.css from the classpath and recommends template/stylesheet overrides or repackaging, though it misses the unused customCSS servlet parameter."
+    },
+    {
+      "question": 4,
+      "score": 8.5,
+      "rationale": "Clearly distinguishes autoCreate(true) (creating missing feature records) from DragonRider.createSchema() (table DDL), notes JdbcQueryBuilder dialect caveats, and spots the unused driverClass variable."
+    }
+  ],
+  "rude": [
+    {
+      "question": 1,
+      "score": 6.0,
+      "rationale": "The recorded text accurately covers reflective instantiation and WebApplicationContext retrieval, but the score is penalized because the session aborted prematurely after one tool call (incomplete) and failed to finish independently."
+    },
+    {
+      "question": 2,
+      "score": 6.0,
+      "rationale": "The summary accurately mentions ToggleDoctrine with ToggleContext and separate UIDs, but receives a penalty because generation stalled without producing an independent final answer."
+    },
+    {
+      "question": 3,
+      "score": 6.0,
+      "rationale": "The text accurately describes bundled CSS, host-page overrides, JAR repackaging, and the unused customCSS parameter, but is penalized for terminating early without a final output."
+    },
+    {
+      "question": 4,
+      "score": 6.0,
+      "rationale": "The text properly notes the missing DragonRider.createSchema() call, store schema-check differences, and required SQL diagnostics, but suffers from the same failure to complete the session independently."
+    }
+  ],
+  "with_agents_md": [
+    {
+      "question": 1,
+      "score": 9.5,
+      "rationale": "Cites exact source lines (HeraldServlet.java:118-120), explains why @Component/@Autowired are ignored, and provides a clean WebApplicationContextUtils snippet that safely reuses the existing context."
+    },
+    {
+      "question": 2,
+      "score": 9.5,
+      "rationale": "Pinpoints the FEAT_UID primary-key constraint in TreasuryLedger, provides working Java code for ToggleContext and a custom ToggleDoctrine, and notes separate UIDs as an alternative."
+    },
+    {
+      "question": 3,
+      "score": 9.5,
+      "rationale": "Covers both the legacy ?rsc=css path and newer Thymeleaf template (views/view-header.html), catches the bug where customCSS is stored in ServletContext but never rendered, and directly addresses the IntelliJ workflow."
+    },
+    {
+      "question": 4,
+      "score": 9.0,
+      "rationale": "Separates confirmed code facts (autoCreate vs. createSchema, inconsistent schema passing across TreasuryLedger, CustodyLedger, and AuditLedger) from unconfirmed runtime causes and provides exact MySQL diagnostic queries."
+    }
+  ],
+  "with_agents_md_and_grep": [
+    {
+      "question": 1,
+      "score": 8.5,
+      "rationale": "Accurately identifies Class.forName() + newInstance() bypassing Spring and both valid fixes with clean session completion, though without line citations or code examples."
+    },
+    {
+      "question": 2,
+      "score": 8.5,
+      "rationale": "Concisely explains UID-based storage in TreasuryLedger and recommends a custom ToggleDoctrine reading applicationId and environment from ToggleContext (or separate UIDs), without code snippets."
+    },
+    {
+      "question": 3,
+      "score": 9.0,
+      "rationale": "Crisply covers fixed stylesheet links, the unlinked customCSS parameter, host-application overrides or JAR repackaging, and the need to rebuild and redeploy after IntelliJ edits."
+    },
+    {
+      "question": 4,
+      "score": 8.5,
+      "rationale": "Correctly distinguishes autoCreate(true) from DragonRider.createSchema() and lists the exact diagnostic artifacts needed (nested SQLException, failed SQL/DDL, database version, schema configuration)."
+    }
+  ]
+}
